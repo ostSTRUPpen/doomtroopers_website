@@ -1,8 +1,3 @@
-<!--
-	Element zobrazující obrázek
-	Soubor: Image.svelte
--->
-
 <script lang="ts">
 	import { PUBLIC_API_LINK, PUBLIC_START_URL, PUBLIC_IMAGE_URL } from '$env/static/public';
 
@@ -11,18 +6,23 @@
 		displayStyle = 'gallery-list',
 		imageNumber = -1,
 		maxImageNumber = -2
-	} = $props<{
+	}: {
 		imageLink: string;
 		displayStyle: string;
 		imageNumber?: number;
 		maxImageNumber?: number;
-	}>();
+	} = $props();
 
 	/**
 	 * Odkaz na obrázek
 	 */
 	const baseImageUrl: string = `${PUBLIC_START_URL}://${PUBLIC_API_LINK}/${PUBLIC_IMAGE_URL}/`;
 </script>
+
+<!--
+	Element zobrazující obrázek
+	Soubor: Image.svelte
+-->
 
 {#if imageLink !== '' || imageLink !== undefined || imageLink !== null || displayStyle == 'none'}
 	<!-- V závislosti na displayStyle se nastaví příslušná CSS třída-->

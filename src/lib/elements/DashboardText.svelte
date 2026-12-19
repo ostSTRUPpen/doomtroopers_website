@@ -8,7 +8,7 @@
 	 * header: Nadpis sady záznamu
 	 * texts: Texty pro konkrétní záznamy
 	 */
-	let { header, texts } = $props<{ header: string; texts: dashboardTextsData[] }>();
+	let { header, texts }: { header: string; texts: dashboardTextsData[] } = $props();
 </script>
 
 <div>

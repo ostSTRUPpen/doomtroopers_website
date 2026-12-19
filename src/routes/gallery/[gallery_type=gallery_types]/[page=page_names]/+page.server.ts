@@ -34,13 +34,14 @@ async function getCorrectImageNames(pageName: string): Promise<string[]> {
 
 export const load: Load<
 	{ page: string },
-	{ pageData: GalleryTextsDataValue | undefined; pageImages: string[] }
+	{
+		pageData: GalleryTextsDataValue | undefined;
+		pageImages: string[];
+	}
 > = async ({ setHeaders, params }) => {
-	setHeaders({
-		'Cache-Control': `max-age=${360}, s-maxage=${360}`
-	});
-	const pageName = params.page;
+	setHeaders({ 'Cache-Control': `max-age=${360}, s-maxage=${360}` });
 
+	const pageName = params.page;
 	const data = gallery_pages.filter((p) => p.page_name === pageName)[0];
 
 	return { pageData: data, pageImages: await getCorrectImageNames(pageName) };

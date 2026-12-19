@@ -4,14 +4,10 @@
 -->
 
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import DashboardText from '$lib/elements/DashboardText.svelte';
 
-	let { data } = $props<{
-		h_events: dashboardTextsData[];
-		u_events: dashboardTextsData[];
-		o_events: dashboardTextsData[];
-		other: dashboardTextsData[];
-	}>();
+	let { data }: PageProps = $props();
 
 	let { h_events, u_events, o_events, other } = $derived(data);
 </script>

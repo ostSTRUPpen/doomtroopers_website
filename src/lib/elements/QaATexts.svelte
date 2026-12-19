@@ -7,7 +7,7 @@
 	/**
 	 * Dotazy spadající pod stejné téma
 	 */
-	let { dataSection } = $props<{ dataSection: qaaSection }>();
+	let { dataSection }: { dataSection: qaaSection } = $props();
 </script>
 
 {#if dataSection.data.length > 0}
