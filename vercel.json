@@ -1,5 +1,19 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"routes": [
+		{
+			"src": "/(?!_vercel/).*",
+			"continue": true,
+			"transforms": [
+				{
+					"type": "response.headers",
+					"op": "delete",
+					"target": { "key": "access-control-allow-origin" },
+					"args": "*"
+				}
+			]
+		}
+	],
 	"headers": [
 		{
 			"source": "/(.*)",
