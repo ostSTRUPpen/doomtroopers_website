@@ -4,7 +4,7 @@
  * Soubor: +layout.server.ts
  */
 
-import { gallery_pages } from '$lib/data/gallery_texts';
+import { gallery_pages } from '#lib/data/gallery_texts.ts';
 
 export const load = async () => {
 	const currentYear = new Date().getFullYear();

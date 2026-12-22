@@ -6,7 +6,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import { page } from '$app/state';
-	import Gallery from '$lib/elements/Gallery.svelte';
+	import Gallery from '#lib/elements/Gallery.svelte';
 
 	let { data }: PageProps = $props();
 

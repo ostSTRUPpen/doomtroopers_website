@@ -3,7 +3,7 @@
  * Soubor: gallery_types.ts
  */
 
-import { gallery_types_names } from '$lib/data/static_data';
+import { gallery_types_names } from '#lib/data/static_data.ts';
 
 /**
  * Seznam povolených strojových jmen galerií

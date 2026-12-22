@@ -4,7 +4,7 @@
 -->
 
 <script lang="ts">
-	import GalleryTypesDisplay from '$lib/elements/GalleryTypesDisplay.svelte';
+	import GalleryTypesDisplay from '#lib/elements/GalleryTypesDisplay.svelte';
 </script>
 
 <div class="bg-base-200 ml-5 h-fit w-fit max-w-7xl content-between rounded-lg p-5">

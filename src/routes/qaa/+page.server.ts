@@ -5,7 +5,7 @@
  */
 
 export const prerender = true;
-import { qaaData } from '$lib/data/qa_texts';
+import { qaaData } from '#lib/data/qa_texts.ts';
 
 export const load = async ({
 	setHeaders

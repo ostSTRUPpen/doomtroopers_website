@@ -6,7 +6,7 @@
 
 import type { Load } from '@sveltejs/kit';
 
-import { gallery_pages } from '$lib/data/gallery_texts';
+import { gallery_pages } from '#lib/data/gallery_texts.ts';
 
 export const load: Load<
 	{ gallery_type: string },

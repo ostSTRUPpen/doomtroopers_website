@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_API_LINK, PUBLIC_START_URL, PUBLIC_IMAGE_URL } from '$env/static/public';
+	import { PUBLIC_API_LINK, PUBLIC_START_URL, PUBLIC_IMAGE_URL } from '$app/env/public';
 
 	let {
 		imageLink,

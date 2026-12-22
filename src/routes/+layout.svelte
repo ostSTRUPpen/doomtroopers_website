@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { gallery_types_names, getGalleryTypeDisplayName } from '$lib/data/static_data';
+	import { gallery_types_names, getGalleryTypeDisplayName } from '#lib/data/static_data.ts';
 	import '../app.css';
 
 	let { data, children } = $props();

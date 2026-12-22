@@ -6,9 +6,9 @@
 
 import type { Load } from '@sveltejs/kit';
 
-import { AZURE_CONNECTION_STRING } from '$env/static/private';
+import { AZURE_CONNECTION_STRING } from '$app/env/private';
 
-import { gallery_pages } from '$lib/data/gallery_texts';
+import { gallery_pages } from '#lib/data/gallery_texts.ts';
 
 import { BlobServiceClient } from '@azure/storage-blob';
 

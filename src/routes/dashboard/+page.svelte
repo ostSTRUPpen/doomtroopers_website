@@ -5,7 +5,7 @@
 
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import DashboardText from '$lib/elements/DashboardText.svelte';
+	import DashboardText from '#lib/elements/DashboardText.svelte';
 
 	let { data }: PageProps = $props();
 

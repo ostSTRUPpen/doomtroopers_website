@@ -6,7 +6,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import { page } from '$app/state';
-	import { getGalleryHeadersByType, getGalleryTypeDisplayName } from '$lib/data/static_data';
+	import { getGalleryHeadersByType, getGalleryTypeDisplayName } from '#lib/data/static_data.ts';
 
 	let { data }: PageProps = $props();
 

@@ -5,7 +5,7 @@
 
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import QaATexts from '$lib/elements/QaATexts.svelte';
+	import QaATexts from '#lib/elements/QaATexts.svelte';
 
 	let { data }: PageProps = $props();
 
