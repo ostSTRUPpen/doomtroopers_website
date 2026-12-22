@@ -4,7 +4,7 @@
 -->
 
 <script lang="ts">
-	let { displayAboutMe } = $props<{ displayAboutMe: boolean }>();
+	let { displayAboutMe }: { displayAboutMe: boolean } = $props();
 </script>
 
 {#if displayAboutMe}
@@ -14,8 +14,10 @@
 				href="mailto:vojvol@post"
 				rel="author"
 				target="_blank"
-				class="link-hover link-primary">Vojtěch Voldřich</a
-			> <span class="text-secondary">(šnek)</span>
+				class="link-hover link-primary"
+			>
+				Vojtěch Voldřich
+			</a> <span class="text-secondary">(šnek)</span>
 		</p>
 	</div>
 {/if}

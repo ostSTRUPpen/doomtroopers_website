@@ -1,11 +1,6 @@
-<!--
-	Rozmístění stárky
-	Soubor: +layout.svelte
--->
-
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { gallery_types_names, getGalleryTypeDisplayName } from '$lib/data/static_data';
+	import { gallery_types_names, getGalleryTypeDisplayName } from '#lib/data/static_data.ts';
 	import '../app.css';
 
 	let { data, children } = $props();
@@ -20,6 +15,11 @@
 	const mainUrlPart = 'doomtroopers';
 </script>
 
+<!--
+	Rozmístění stárky
+	Soubor: +layout.svelte
+-->
+
 <svelte:head>
 	<!-- HTML Meta Tags -->
 	<title>KVH Doomtroopers, z.s.</title>
@@ -31,7 +31,9 @@
 	<!-- Facebook Meta Tags -->
 	<meta property="og:url" content={`https://www.${mainUrlPart}.cz/`} />
 	<meta property="og:type" content="website" />
+
 	<meta property="og:title" content="KVH Doomtroopers, z.s." />
+
 	<meta
 		property="og:description"
 		content="Jsme airsoft tým z Havlíčkova Brodu a okolí a působíme jako občanské sdružení KVH & AS Doomtroopers z.s. od roku 2004."
@@ -41,9 +43,13 @@
 
 	<!-- Twitter Meta Tags -->
 	<meta name="twitter:card" content="summary_large_image" />
+
 	<meta property="twitter:domain" content={`${mainUrlPart}.cz`} />
+
 	<meta property="twitter:url" content={`https://www.${mainUrlPart}.cz/`} />
+
 	<meta name="twitter:title" content="KVH Doomtroopers, z.s." />
+
 	<meta
 		name="twitter:description"
 		content="Jsme airsoft tým z Havlíčkova Brodu a okolí a působíme jako občanské sdružení KVH & AS Doomtroopers z.s. od roku 2004."
@@ -94,18 +100,30 @@
 							<a href="mailto:info@doomtroopers.cz">info@doomtroopers.cz</a>
 						</li>
 						<li class="-inset-x-1 list-item">
-							<a href="https://www.facebook.com/KvhAsDoomtroopers/" target="_blank"
-								>Fb: KvhAsDoomtroopers</a
-							>
+							<a href="https://www.facebook.com/KvhAsDoomtroopers/" target="_blank">
+								Fb: KvhAsDoomtroopers
+							</a>
 						</li>
 					</ul>
 				</div>
 				<div>
 					<ul class="bg-base-300 rounded-lg pb-5">
-						<li><a href={resolve('/')} class="-mb-1">Domovská stránka</a></li>
-						<li><a href={resolve('/dashboard')} class="-mb-1">Nástěnka</a></li>
-						<li><a href={resolve('/qaa')} class="-mb-0.5">Kontakt</a></li>
-						<li><a href={resolve('/gallery')} class="-mb-0.5">Galerie</a></li>
+						<li>
+							<a href={resolve('/')} class="-mb-1">Domovská stránka</a>
+						</li>
+
+						<li>
+							<a href={resolve('/dashboard')} class="-mb-1">Nástěnka</a>
+						</li>
+
+						<li>
+							<a href={resolve('/qaa')} class="-mb-0.5">Kontakt</a>
+						</li>
+
+						<li>
+							<a href={resolve('/gallery')} class="-mb-0.5">Galerie</a>
+						</li>
+
 						<ul class="ms-5">
 							{#each gallery_types_names as gallery_types_name (gallery_types_name)}
 								<li>
@@ -114,8 +132,9 @@
 											gallery_type: gallery_types_name
 										})}
 										class="mt-0.5 -mb-1"
-										>{getGalleryTypeDisplayName(gallery_types_name)}</a
 									>
+										{getGalleryTypeDisplayName(gallery_types_name)}
+									</a>
 								</li>
 								<ul class="ms-5">
 									{#each getCurrentYearPagesByType(gallery_types_name) as galleryPage (galleryPage.page_name)}
@@ -128,8 +147,10 @@
 														gallery_type: gallery_types_name,
 														page: galleryPage.page_name
 													}
-												)}>{galleryPage.link_text}</a
+												)}
 											>
+												{galleryPage.link_text}
+											</a>
 										</li>
 									{/each}
 								</ul>

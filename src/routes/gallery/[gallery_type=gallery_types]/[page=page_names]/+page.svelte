@@ -4,10 +4,11 @@
 -->
 
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { page } from '$app/state';
-	import Gallery from '$lib/elements/Gallery.svelte';
+	import Gallery from '#lib/elements/Gallery.svelte';
 
-	let { data } = $props<{ pageData: GalleryTextsDataValue; pageImages: string[] }>();
+	let { data }: PageProps = $props();
 
 	let { pageData, pageImages } = $derived(data);
 

@@ -8,7 +8,7 @@
 <script lang="ts">
 	import Image from './Image.svelte';
 
-	let { imageLinks } = $props<{ imageLinks: string[] }>();
+	let { imageLinks }: { imageLinks: string[] } = $props();
 
 	/**
 	 * Element pro zobrazení obrázku

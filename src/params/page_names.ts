@@ -3,7 +3,7 @@
  * Soubor: page_names.ts
  */
 
-import { gallery_pages } from '$lib/data/gallery_texts';
+import { gallery_pages } from '#lib/data/gallery_texts.ts';
 
 /**
  * Seznam všech názvů stránek v galeriích

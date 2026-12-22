@@ -4,11 +4,10 @@
 -->
 
 <script lang="ts">
-	import QaATexts from '$lib/elements/QaATexts.svelte';
+	import type { PageProps } from './$types';
+	import QaATexts from '#lib/elements/QaATexts.svelte';
 
-	let { data } = $props<{
-		qaaData: qaaSection[];
-	}>();
+	let { data }: PageProps = $props();
 
 	let { qaaData } = $derived(data);
 </script>
@@ -19,15 +18,19 @@
 		Kontaktovat nás můžete přes Facebook <a
 			class="link"
 			href="https://www.facebook.com/KvhAsDoomtroopers/"
-			target="_blank">KvhAsDoomtroopers</a
+			target="_blank"
 		>
+			KvhAsDoomtroopers
+		</a>
 		nebo na email <a class="link" href="mailto:info@doomtroopers.cz">info@doomtroopers.cz</a>.
 	</p>
 	<p>
 		Pokud se zpráva týká webových stránek prosím využijte email adresu <a
 			class="link"
-			href="mailto:web@doomtroopers.cz">web@doomtroopers.cz</a
-		>.
+			href="mailto:web@doomtroopers.cz"
+		>
+			web@doomtroopers.cz
+		</a>.
 	</p>
 	<br />
 	<h2 class="text-primary pb-5 text-center text-5xl font-extrabold">Často kladené dotazy</h2>

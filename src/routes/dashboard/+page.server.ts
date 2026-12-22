@@ -10,7 +10,7 @@ import {
 	upcoming_events,
 	organized_events,
 	other_info
-} from '$lib/data/dashboard_texts';
+} from '#lib/data/dashboard_texts.ts';
 
 export const load = async ({
 	setHeaders

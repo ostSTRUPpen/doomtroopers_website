@@ -4,10 +4,11 @@
 -->
 
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { page } from '$app/state';
-	import { getGalleryHeadersByType, getGalleryTypeDisplayName } from '$lib/data/static_data';
+	import { getGalleryHeadersByType, getGalleryTypeDisplayName } from '#lib/data/static_data.ts';
 
-	let { data } = $props<{ matchingPages: GalleryTextsDataValue[]; currentYear: number }>();
+	let { data }: PageProps = $props();
 
 	let { matchingPages, currentYear } = $derived<{
 		matchingPages: GalleryTextsDataValue[];
@@ -26,9 +27,9 @@
 {#if data}
 	<div class="rounded-box bg-base-200 ml-5 max-w-7xl px-2 py-2">
 		<table class="table">
-			<caption class="mb-5 text-xl sm:text-2xl md:text-4xl lg:text-5xl"
-				>{getGalleryHeadersByType(page.params.gallery_type ?? '')}</caption
-			>
+			<caption class="mb-5 text-xl sm:text-2xl md:text-4xl lg:text-5xl">
+				{getGalleryHeadersByType(page.params.gallery_type ?? '')}
+			</caption>
 			<thead>
 				<tr>
 					<th> Název </th>

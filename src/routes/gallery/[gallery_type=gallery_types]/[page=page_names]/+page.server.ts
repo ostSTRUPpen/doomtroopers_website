@@ -6,9 +6,9 @@
 
 import type { Load } from '@sveltejs/kit';
 
-import { AZURE_CONNECTION_STRING } from '$env/static/private';
+import { AZURE_CONNECTION_STRING } from '$app/env/private';
 
-import { gallery_pages } from '$lib/data/gallery_texts';
+import { gallery_pages } from '#lib/data/gallery_texts.ts';
 
 import { BlobServiceClient } from '@azure/storage-blob';
 
@@ -34,13 +34,14 @@ async function getCorrectImageNames(pageName: string): Promise<string[]> {
 
 export const load: Load<
 	{ page: string },
-	{ pageData: GalleryTextsDataValue | undefined; pageImages: string[] }
+	{
+		pageData: GalleryTextsDataValue | undefined;
+		pageImages: string[];
+	}
 > = async ({ setHeaders, params }) => {
-	setHeaders({
-		'Cache-Control': `max-age=${360}, s-maxage=${360}`
-	});
-	const pageName = params.page;
+	setHeaders({ 'Cache-Control': `max-age=${360}, s-maxage=${360}` });
 
+	const pageName = params.page;
 	const data = gallery_pages.filter((p) => p.page_name === pageName)[0];
 
 	return { pageData: data, pageImages: await getCorrectImageNames(pageName) };
